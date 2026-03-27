@@ -1,0 +1,23 @@
+debussy_faun: NONE
+debussy_faun2: NONE
+debussy_alt: NONE
+voices_spring: NONE
+voices_spring2: ['§¶.163 §à§á.1§Ô ¡í14 (1).ogg']
+dankwalzer: NONE
+haydn_45: NONE
+schubert_trout: ['Inleiding Quatuor Terpsycordes (audio).mp3']
+schubert_alt: ['Ave Maria (USNB).ogg', 'Franz Schubert - Ellens dritter Gesang.oga', 'Schubert - Ave Maria, arr. for violin and piano (Menuhin, Baller).flac']
+schubert_ser: ['IMSLP654418-PMLP29767-Serenade-D889-Schubert.ogg']
+weber_frei2: ['Carl Maria von Weber - der freischutz, j. 277 - overture.ogg']
+weber_dance: NONE
+---
+Debussy - Prelude to The Afternoon of a Faun.ogg: MISS
+La mer, three symphonic sketches, by Claude Debuss: MISS
+Fruehlingsstimmen.ogg: MISS
+Strauss sr-dankwalzer.ogg: MISS
+Haydn Symphony No 45 in F-sharp minor 1st movement: MISS
+Franz Schubert - Die Forelle D. 550.ogg: MISS
+Schubert - Standchen - Hark hark the lark.ogg: MISS
+Weber aufforderung zum tanz.ogg: MISS
+Weber - Invitation to the Dance Op. 65.ogg: MISS
+Done

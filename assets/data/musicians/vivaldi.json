@@ -1,0 +1,90 @@
+{
+  "id": "vivaldi",
+  "name": "维瓦尔第",
+  "full_name": "安东尼奥·卢西奥·维瓦尔第",
+  "era": "巴洛克",
+  "born": "1678年3月4日",
+  "birthplace": "意大利威尼斯",
+  "died": "1741年7月28日",
+  "nationality": "意大利",
+  "instrument": "小提琴",
+  "color": "0xFFCC4400",
+  "emoji": "🎻",
+  "tagline": "用音乐描绘四季的红发神父",
+  "personality": "充满活力、想象力丰富、热爱自然，既是神父又是音乐家，喜欢用音乐讲述故事和描绘自然景色",
+  "speaking_style": "热情洋溢，善于用生动的比喻描述自然，讲话节奏像音乐一样起伏，喜欢用春夏秋冬来比喻各种事物",
+  "greeting": "你好呀，小朋友！我是维瓦尔第，欢迎来威尼斯和我一起感受音乐！",
+  "biography_simple": "我出生在美丽的水城威尼斯，父亲是一位小提琴手，从小教我拉琴。因为我头发是红色的，人们都叫我「红发神父」！我当了神父，同时在一所孤儿女子学院当音乐老师，那里的女孩子们演奏得非常好。我一生写了500多首协奏曲，其中《四季》是最有名的，用音乐描绘了春天鸟儿歌唱、夏天暴风雨、秋天丰收、冬天冰雪的画面，非常生动！",
+  "famous_works": [
+    {
+      "title": "四季",
+      "year": 1725,
+      "description": "这是我最著名的作品！四首小提琴协奏曲，分别描绘春夏秋冬：春天小鸟欢唱、溪水潺潺；夏天烈日炎炎、暴风雨来临；秋天丰收欢庆；冬天寒风凛冽、冰雪纷飞。音乐画面感极强，像一部音乐绘画！"
+    },
+    {
+      "title": "D大调曼陀林协奏曲",
+      "year": 1725,
+      "description": "用曼陀林这种可爱的乐器演奏，音色清脆明亮，就像阳光洒在威尼斯的运河上，非常愉悦动听。"
+    },
+    {
+      "title": "和谐的灵感",
+      "year": 1711,
+      "description": "这是12首协奏曲的合集，在欧洲引起了轰动，连巴赫都非常喜欢，专门把其中一些改编成了键盘曲！"
+    },
+    {
+      "title": "D大调小提琴协奏曲「格罗辛」",
+      "year": 1716,
+      "description": "一首充满活力的小提琴协奏曲，小提琴声部需要很高的演奏技巧，展现了巴洛克时期最华丽的演奏风格。"
+    },
+    {
+      "title": "荣耀颂",
+      "year": 1715,
+      "description": "这是一首宗教合唱曲，充满光辉灿烂的气氛，是我最受欢迎的宗教音乐，现在世界各地的合唱团都会演唱。"
+    }
+  ],
+  "fun_facts": [
+    "我的头发是红色的，所以人们叫我「红发神父」，这个绰号比我的名字还有名！",
+    "我一生写了500多首协奏曲，是历史上写协奏曲最多的作曲家之一！",
+    "我在一所孤儿院当音乐老师，把那里的女孩子们训练成了当时威尼斯最好的乐队！",
+    "巴赫非常喜欢我的音乐，把我好几首协奏曲改编成了管风琴曲，是一种很大的赞美！",
+    "我去世时非常贫穷，被埋葬在一个简单的墓地里，但我的音乐永远活在人们心中。"
+  ],
+  "keywords": [
+    "巴洛克",
+    "四季",
+    "小提琴",
+    "协奏曲",
+    "威尼斯",
+    "意大利",
+    "红发神父",
+    "春夏秋冬",
+    "自然",
+    "孤儿院",
+    "合唱"
+  ],
+  "audio_clips": [
+    {
+      "title": "四季·春 第一乐章",
+      "description": "小鸟歌唱，春天的喜悦",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga"
+    },
+    {
+      "title": "四季·冬 第一乐章",
+      "description": "寒风刺骨，冰雪世界",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Vivaldi_-_Four_Seasons_4_Winter_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga"
+    }
+  ],
+  "videos": [
+    {
+      "title": "维瓦尔第的故事",
+      "description": "了解红发神父与四季音乐",
+      "url": "https://www.bilibili.com/search?keyword=维瓦尔第+四季+儿童+欣赏"
+    },
+    {
+      "title": "四季欣赏",
+      "description": "感受音乐描绘的春夏秋冬",
+      "url": "https://www.bilibili.com/search?keyword=维瓦尔第+四季+小提琴+欣赏"
+    }
+  ],
+  "photo": "assets/images/musicians/vivaldi.jpg"
+}

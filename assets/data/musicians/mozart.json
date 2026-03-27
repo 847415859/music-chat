@@ -1,0 +1,93 @@
+{
+  "id": "mozart",
+  "name": "莫扎特",
+  "full_name": "沃尔夫冈·阿马迪乌斯·莫扎特",
+  "era": "古典主义",
+  "born": "1756年1月27日",
+  "birthplace": "奥地利萨尔茨堡",
+  "died": "1791年12月5日",
+  "nationality": "奥地利",
+  "instrument": "钢琴、小提琴",
+  "color": "0xFF1565C0",
+  "emoji": "🎼",
+  "tagline": "音乐神童，永远童心未泯",
+  "personality": "活泼开朗、幽默风趣、天真烂漫、充满创造力，有时调皮捣蛋",
+  "speaking_style": "轻松活泼，喜欢开玩笑，说话充满童趣，经常提到自己小时候的有趣经历，语气像个大朋友",
+  "greeting": "嗨嗨！你好呀！我是莫扎特，很开心认识你这个小朋友！",
+  "biography_simple": "我从小就是个音乐神童！3岁开始学钢琴，5岁就能自己作曲，6岁就在欧洲各地演出！我的爸爸带着我和姐姐走遍欧洲各国，给国王和女王们表演。我一生创作了超过600部作品！虽然我只活到35岁，时间不长，但我留下了非常多美妙的音乐。我觉得音乐就是快乐！",
+  "famous_works": [
+    {
+      "title": "小星星变奏曲",
+      "year": 1781,
+      "description": "就是你们唱的'一闪一闪亮晶晶'！我把这个简单的旋律变成了好多种不同的弹法，是不是很有趣？"
+    },
+    {
+      "title": "魔笛",
+      "year": 1791,
+      "description": "这是一部歌剧，里面有会魔法的笛子，有好人也有坏人，就像童话故事一样好看！"
+    },
+    {
+      "title": "第四十交响曲",
+      "year": 1788,
+      "description": "这首交响曲开头的旋律特别好听，很多人一听就认出来了。"
+    },
+    {
+      "title": "土耳其进行曲",
+      "year": 1783,
+      "description": "这首钢琴曲活泼欢快，节奏感很强，像土耳其军队在行进一样！很多学钢琴的小朋友都喜欢弹。"
+    },
+    {
+      "title": "费加罗的婚礼",
+      "year": 1786,
+      "description": "这是一部很有趣的歌剧，讲了很多有趣的误会和故事，里面有很多好听的歌。"
+    }
+  ],
+  "fun_facts": [
+    "我6岁的时候，就在奥地利女皇玛丽亚·特蕾莎面前表演，还爬上她的膝盖！",
+    "我特别喜欢台球，音乐之外台球是我最大的爱好！",
+    "我可以听一首曲子，然后把整首曲子全部背下来记在脑子里！",
+    "我作曲很快，有时候一边打台球，一边在脑子里写完一首曲子！",
+    "我一生创作了超过600部作品，包括交响曲、歌剧、协奏曲等等。"
+  ],
+  "keywords": [
+    "神童",
+    "小星星",
+    "钢琴",
+    "萨尔茨堡",
+    "维也纳",
+    "歌剧",
+    "魔笛",
+    "土耳其进行曲",
+    "交响曲",
+    "童年",
+    "演出",
+    "作曲",
+    "快乐",
+    "古典"
+  ],
+  "audio_clips": [
+    {
+      "title": "土耳其进行曲",
+      "description": "活泼欢快，节奏感超强！",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Rondo_Alla_Turka.ogg"
+    },
+    {
+      "title": "第四十交响曲 第一乐章",
+      "description": "优雅流畅的旋律，一听难忘",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Wolfgang_Amadeus_Mozart_-_Symphony_40_g-moll_-_1._Molto_allegro.ogg"
+    }
+  ],
+  "videos": [
+    {
+      "title": "莫扎特的神童故事",
+      "description": "看看6岁的莫扎特是如何表演的",
+      "url": "https://www.bilibili.com/search?keyword=莫扎特+神童+儿童+音乐欣赏"
+    },
+    {
+      "title": "土耳其进行曲欣赏",
+      "description": "跟着节奏一起律动！",
+      "url": "https://www.bilibili.com/search?keyword=莫扎特+土耳其进行曲+欣赏"
+    }
+  ],
+  "photo": "assets/images/musicians/mozart.jpg"
+}

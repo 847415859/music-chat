@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c /d /e 2)",
+      "Bash(/dev/null -name flutter.bat -maxdepth 6)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(powershell.exe -Command \"\\(Get-Command flutter\\).Source\")",
+      "WebSearch",
+      "WebFetch(domain:commons.wikimedia.org)",
+      "Bash(for f:*)",
+      "Bash(do)",
+      "Bash(echo \"=== $f.json ===\")",
+      "Bash(python3 -c \"import json; json.load\\(open\\(''/d/trade/music-system/assets/data/musicians/$f.json'', encoding=''utf-8''\\)\\)\")",
+      "Bash(done)",
+      "Bash(node -e \":*)",
+      "Read(//c/Users/84741/AppData/Local/Temp/360zip$Temp/360$2/**)",
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\84741\\\\AppData\\\\Local\\\\Temp\\\\360zip$Temp\\\\360$2\\\\新建文件夹'' | Select-Object Name, Length\")",
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\84741\\\\AppData\\\\Local\\\\Temp'' | Where-Object {$_Name -like ''*360*''} | Select-Object FullName\")",
+      "Bash(pandoc --version)",
+      "Bash(SKILL_DIR=C:/Users/84741/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/0ea52e68-dc3f-4f88-87ab-9b60e099aa79/954a076e-5853-4e03-bd88-09d3d9d9c6fa/skills/docx __NEW_LINE_4d6a33a4933e9ca8__ for f in D:/trade/music-system/ext/巴洛克时期/巴赫.docx D:/trade/music-system/ext/巴洛克时期/亨德尔.docx D:/trade/music-system/ext/巴洛克时期/维瓦尔第.docx D:/trade/music-system/ext/古典主义时期/海顿.docx D:/trade/music-system/ext/浪漫主义时期/柴科夫斯基.docx D:/trade/music-system/ext/浪漫主义时期/李斯特.docx D:/trade/music-system/ext/浪漫主义时期/舒伯特.docx D:/trade/music-system/ext/浪漫主义时期/舒曼.docx D:/trade/music-system/ext/浪漫主义时期/韦伯.docx D:/trade/music-system/ext/浪漫主义时期/理查德·施特劳斯.docx D:/trade/music-system/ext/印象主义时期/德彪西.docx D:/trade/music-system/ext/印象主义时期/拉威尔.docx D:/trade/music-system/ext/19世纪法国、意大利歌剧/比才.docx D:/trade/music-system/ext/19世纪法国、意大利歌剧/威尔第.docx D:/trade/music-system/ext/老约翰斯特劳斯.docx D:/trade/music-system/ext/小约翰施特劳斯.docx do echo '=== $\\(basename $f\\) ===' python $SKILL_DIR/scripts/office/unpack.py $f /tmp/docx_tmp/ 2)",
+      "Bash(/dev/null cat:*)",
+      "Bash(SKILL_DIR=\"C:/Users/84741/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/0ea52e68-dc3f-4f88-87ab-9b60e099aa79/954a076e-5853-4e03-bd88-09d3d9d9c6fa/skills/docx\")",
+      "Bash(__NEW_LINE_7317b984a52b6741__ python:*)",
+      "Read(//tmp/docx_bach/**)",
+      "Bash(python3 -c \":*)",
+      "Bash(ls -la \"D:\\\\trade\\\\music-system\\\\assets\\\\images\\\\musicians\"\" 2>/dev/null || echo \"Directory does not exist or no files found \")",
+      "Bash(python -c \":*)",
+      "Bash(sort -k5 -n)",
+      "Bash(/d/Develop/Android/flutter/bin/flutter pub:*)",
+      "Bash(JAVA_HOME=\"/d/Develop/Java/JDK/jdk-17.0.14+7\" ANDROID_HOME=\"/d/Develop/Android/sdk\" /d/Develop/Android/flutter/bin/flutter build apk --release)",
+      "Bash(find D:/trade/music-system/lib/models -name *.dart)",
+      "Bash(xargs ls:*)",
+      "Bash(python -c \"import sys; sys.stdout.buffer.write\\(sys.stdin.buffer.read\\(\\)\\)\")"
+    ]
+  }
+}

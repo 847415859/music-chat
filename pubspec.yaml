@@ -1,0 +1,66 @@
+name: music_system
+description: 跨越时空的对话 - 小学音乐家智能体应用
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP & API
+  http: ^1.2.0
+
+  # 环境变量
+  flutter_dotenv: ^5.1.0
+
+  # 工具
+  uuid: ^4.4.0
+
+  # 音频播放
+  audioplayers: ^6.0.0
+
+  # 打开外部链接（视频）
+  url_launcher: ^6.3.0
+
+  # 语音输入（STT）
+  speech_to_text: ^7.0.0
+
+  # 语音输出（TTS）
+  flutter_tts: ^4.0.2
+
+  # 运行时权限（麦克风）
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/data/musicians/beethoven.json
+    - assets/data/musicians/mozart.json
+    - assets/data/musicians/chopin.json
+    - assets/data/musicians/bach.json
+    - assets/data/musicians/handel.json
+    - assets/data/musicians/vivaldi.json
+    - assets/data/musicians/haydn.json
+    - assets/data/musicians/tchaikovsky.json
+    - assets/data/musicians/liszt.json
+    - assets/data/musicians/schubert.json
+    - assets/data/musicians/schumann.json
+    - assets/data/musicians/weber.json
+    - assets/data/musicians/rstrauss.json
+    - assets/data/musicians/debussy.json
+    - assets/data/musicians/ravel.json
+    - assets/data/musicians/bizet.json
+    - assets/data/musicians/verdi.json
+    - assets/data/musicians/jstrauss_sr.json
+    - assets/data/musicians/jstrauss_jr.json
+    - assets/images/musicians/

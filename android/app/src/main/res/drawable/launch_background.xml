@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动页背景：深蓝色渐变，与SplashScreen一致 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#1A237E"
+                android:endColor="#303F9F"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>
