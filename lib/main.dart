@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'screens/splash_screen.dart';
 import 'screens/home_screen.dart';
+import 'services/chat_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +16,9 @@ Future<void> main() async {
 
   // 加载环境变量
   await dotenv.load(fileName: '.env');
+
+  // 初始化本地持久化（已聊过标识 + 已问题目）
+  await ChatStore.init();
 
   runApp(const MusicSystemApp());
 }

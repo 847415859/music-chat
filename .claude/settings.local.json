@@ -30,7 +30,12 @@
       "Bash(JAVA_HOME=\"/d/Develop/Java/JDK/jdk-17.0.14+7\" ANDROID_HOME=\"/d/Develop/Android/sdk\" /d/Develop/Android/flutter/bin/flutter build apk --release)",
       "Bash(find D:/trade/music-system/lib/models -name *.dart)",
       "Bash(xargs ls:*)",
-      "Bash(python -c \"import sys; sys.stdout.buffer.write\\(sys.stdin.buffer.read\\(\\)\\)\")"
+      "Bash(python -c \"import sys; sys.stdout.buffer.write\\(sys.stdin.buffer.read\\(\\)\\)\")",
+      "Bash(JAVA_HOME=\"/d/Develop/Java/JDK/jdk-17.0.14+7\" ANDROID_HOME=\"/d/Develop/Android/sdk\" /d/Develop/Android/flutter/bin/flutter analyze --no-pub)",
+      "Bash(JAVA_HOME=\"/d/Develop/Java/JDK/jdk-17.0.14+7\" ANDROID_HOME=\"/d/Develop/Android/sdk\" /d/Develop/Android/flutter/bin/flutter clean)",
+      "Bash(taskkill /F /IM java.exe)",
+      "Bash(taskkill //F //IM java.exe)",
+      "Bash(python -c \"from PIL import Image; print\\(Image.__version__ if hasattr\\(Image,''__version__''\\) else ''no ver''\\); import PIL; print\\(PIL.__version__\\)\")"
     ]
   }
 }

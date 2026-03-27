@@ -12,7 +12,7 @@ class ClaudeService {
     final base = dotenv.env['ANTHROPIC_BASE_URL'] ?? 'https://api.anthropic.com/v1';
     return '$base/messages';
   }
-  static const int _maxTokens = 400;
+  static const int _maxTokens = 800;
   // 保留最近10轮对话历史（避免token超限）
   static const int _maxHistoryRounds = 10;
 

@@ -4,11 +4,13 @@ import '../models/musician.dart';
 class MusicianCard extends StatelessWidget {
   final Musician musician;
   final VoidCallback onTap;
+  final bool hasChatted;
 
   const MusicianCard({
     super.key,
     required this.musician,
     required this.onTap,
+    this.hasChatted = false,
   });
 
   @override
@@ -61,6 +63,38 @@ class MusicianCard extends StatelessWidget {
                   ),
                 ),
               ),
+              // 已聊过徽章
+              if (hasChatted)
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.92),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.chat_bubble,
+                            size: 9, color: Color(0xFF43A047)),
+                        SizedBox(width: 3),
+                        Text(
+                          '已聊过',
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: Color(0xFF43A047),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               // 主要内容
               Padding(
                 padding: const EdgeInsets.all(16),

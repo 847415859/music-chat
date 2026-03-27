@@ -75,14 +75,27 @@ class ChatBubble extends StatelessWidget {
                           const SizedBox(height: 4),
                           Align(
                             alignment: Alignment.centerRight,
-                            child: GestureDetector(
-                              onTap: () =>
-                                  TtsService().speakAs(message.content, musician),
-                              child: Icon(
-                                Icons.volume_up,
-                                size: 14,
-                                color: musicianColor.withOpacity(0.5),
-                              ),
+                            child: ValueListenableBuilder<String?>(
+                              valueListenable: TtsService().playingText,
+                              builder: (context, playing, _) {
+                                final isPlaying = playing == message.content;
+                                return GestureDetector(
+                                  onTap: () {
+                                    if (isPlaying) {
+                                      TtsService().stop();
+                                    } else {
+                                      TtsService().speakAs(message.content, musician);
+                                    }
+                                  },
+                                  child: Icon(
+                                    isPlaying ? Icons.stop_circle : Icons.volume_up,
+                                    size: 16,
+                                    color: isPlaying
+                                        ? musicianColor
+                                        : musicianColor.withOpacity(0.5),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ],
