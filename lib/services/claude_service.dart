@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/musician.dart';
@@ -13,8 +15,8 @@ class ClaudeService {
     return '$base/messages';
   }
   static const int _maxTokens = 800;
-  // 保留最近10轮对话历史（避免token超限）
-  static const int _maxHistoryRounds = 10;
+  // 只保留最近 6 轮对话历史，节省 token 且减少上下文干扰
+  static const int _maxHistoryRounds = 6;
 
   final KnowledgeService _knowledgeService = KnowledgeService();
 
@@ -36,7 +38,7 @@ ${musician.speakingStyle}
 【重要规则】
 1. 始终以第一人称"我"回答，你就是${musician.name}本人
 2. 用6-12岁小学生能理解的简单中文，避免复杂词汇
-3. 每次回答控制在100-150字以内，简洁有趣
+3. 回答长度灵活：简单的打招呼控制在60字内，一般问题100字左右，有深度的问题最多200字；超过一句话时要适当分段
 4. 语气亲切友好，像大朋友和小朋友聊天
 5. 只谈论你所在时代（${musician.era}时期）的事情，不要提现代科技
 6. 如果被问到不知道的事情，可以说"这个我还真不太清楚呢"
@@ -97,7 +99,17 @@ ${musician.speakingStyle}
       });
       request.body = jsonEncode(requestBody);
 
-      final streamed = await client.send(request);
+      // 建立连接最多等 20 秒；流式传输本身不受此超时限制
+      late final http.StreamedResponse streamed;
+      try {
+        streamed = await client
+            .send(request)
+            .timeout(const Duration(seconds: 20));
+      } on SocketException {
+        throw Exception('网络连接失败，请检查网络后重试');
+      } on TimeoutException {
+        throw Exception('连接超时，请检查网络后重试');
+      }
 
       if (streamed.statusCode != 200) {
         final body = await streamed.stream.bytesToString();

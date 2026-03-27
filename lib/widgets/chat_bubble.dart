@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/message.dart';
 import '../models/musician.dart';
 import '../services/tts_service.dart';
@@ -17,6 +18,17 @@ class ChatBubble extends StatelessWidget {
   });
 
   bool get _isUser => message.role == MessageRole.user;
+
+  void _copyToClipboard(BuildContext context) {
+    Clipboard.setData(ClipboardData(text: message.content));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('已复制到剪贴板'),
+        duration: Duration(seconds: 1),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,14 +73,17 @@ class ChatBubble extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          message.content,
-                          style: TextStyle(
-                            color: _isUser
-                                ? Colors.white
-                                : const Color(0xFF2C2C2C),
-                            fontSize: 15,
-                            height: 1.5,
+                        GestureDetector(
+                          onLongPress: () => _copyToClipboard(context),
+                          child: Text(
+                            message.content,
+                            style: TextStyle(
+                              color: _isUser
+                                  ? Colors.white
+                                  : const Color(0xFF2C2C2C),
+                              fontSize: 15,
+                              height: 1.5,
+                            ),
                           ),
                         ),
                         if (!_isUser) ...[

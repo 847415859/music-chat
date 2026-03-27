@@ -38,6 +38,8 @@ class _ChatScreenState extends State<ChatScreen> {
   StreamSubscription<String>? _streamSub;
   bool _isSending = false;
   bool _isListening = false;
+  bool _disposed = false;   // 额外安全标志，防止 dispose 后触发回调
+  bool _scrollPending = false; // 防抖：同一帧只注册一次 scrollToBottom 回调
   static const _uuid = Uuid();
 
   // ─── 每位音乐家的个性化问题池（8题），用过的题会动态移除 ───────────
@@ -288,8 +290,20 @@ class _ChatScreenState extends State<ChatScreen> {
       setState(() => _isListening = false);
       return;
     }
-    final ok = await _stt.init();
-    if (!ok) return;
+
+    final result = await _stt.init();
+    if (!result.success) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.errorMessage ?? '语音输入不可用'),
+          duration: const Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
     setState(() => _isListening = true);
     await _stt.startListening(
       onResult: (text) {
@@ -362,15 +376,20 @@ class _ChatScreenState extends State<ChatScreen> {
         ChatStore.saveHistory(widget.musician.id, _messages);
         _scrollToBottom(force: true);
       },
-      onError: (_) {
-        if (!mounted) return;
+      onError: (error) {
+        if (_disposed || !mounted) return;
         _streamSub = null;
+        // 把 claude_service 抛出的具体错误（网络/超时/API）直接展示给用户
+        final raw = error.toString();
+        final msg = raw.startsWith('Exception: ')
+            ? raw.substring('Exception: '.length)
+            : '哎呀，我好像遇到了一点麻烦，请稍后再试试吧～ 😅';
         setState(() {
           final idx = _messages.indexWhere((m) => m.id == loadingMsg.id);
           if (idx != -1) {
             _messages[idx] = ChatMessage(
               id: loadingMsg.id,
-              content: '哎呀，我好像遇到了一点麻烦，请稍后再试试吧～ 😅',
+              content: msg,
               role: MessageRole.assistant,
               timestamp: DateTime.now(),
             );
@@ -432,11 +451,15 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  /// [force] = true：无论用户滚动到哪里都拉到底（发送/完成时）
-  /// [force] = false：仅当用户已在底部附近时才跟随（流式更新中）
+  /// [force] = true：无论用户在哪里都拉到底（发送/完成时）
+  /// [force] = false：仅用户已在底部附近时才跟随（流式更新中）
+  /// 防抖：同一帧内多次调用只执行一次，避免流式输出时高频注册回调
   void _scrollToBottom({bool force = false}) {
+    if (_scrollPending && !force) return;
+    _scrollPending = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scrollCtrl.hasClients) return;
+      _scrollPending = false;
+      if (_disposed || !_scrollCtrl.hasClients) return;
       if (force || _isNearBottom) {
         _scrollCtrl.animateTo(
           _scrollCtrl.position.maxScrollExtent,
@@ -449,6 +472,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void dispose() {
+    _disposed = true;
     _streamSub?.cancel();
     _tts.stop();
     _inputCtrl.dispose();

@@ -1,0 +1,51 @@
+workflows:
+  ios-development:
+    name: iOS Development Build
+    max_build_duration: 60
+    environment:
+      flutter: 3.27.0
+      xcode: latest
+      cocoapods: default
+      vars:
+        BUNDLE_ID: "com.musicsystem.app"
+      # Codemagic 控制台中配置以下变量（不要写在这里）：
+      # ANTHROPIC_API_KEY - 你的 Claude API Key
+    scripts:
+      - name: 创建 .env 文件
+        script: |
+          echo "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY" > .env
+      - name: 安装依赖
+        script: |
+          flutter pub get
+      - name: 安装 CocoaPods
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+        working_directory: ios
+      - name: 构建 iOS（无代码签名）
+        script: |
+          flutter build ios --release --no-codesign
+      - name: 打包为 IPA（开发签名）
+        script: |
+          cd ios
+          xcodebuild -workspace Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -archivePath $CM_BUILD_DIR/Runner.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="iPhone Developer" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+          xcodebuild -exportArchive \
+            -archivePath $CM_BUILD_DIR/Runner.xcarchive \
+            -exportPath $CM_BUILD_DIR/ipa \
+            -exportOptionsPlist ../ExportOptions.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - $CM_BUILD_DIR/ipa/*.ipa
+    publishing:
+      email:
+        recipients:
+          - your_email@example.com
+        notify:
+          success: true
+          failure: true
